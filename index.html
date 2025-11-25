@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login Form</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <form id="loginForm" action="" novalidate>
+            <h1>Welcome back</h1>
+            <p class="subtitle">Sign in to continue</p>
+
+            <div class="input-box">
+                <input id="username" name="username" type="text" placeholder="Username" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <i class='bx bxs-lock-alt lock-icon'></i>
+                <input id="password" name="password" type="password" placeholder="Password" required>
+                <button type="button" class="pwd-toggle" id="togglePassword" aria-label="Show password">
+                    <i class='bx bxs-low-vision' id="pwdIcon"></i>
+                </button>
+            </div>
+
+
+
+            <div class="remember-forgot">
+                <label><input id="remember" type="checkbox"> Remember Me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+            <div class="register-link">
+                <p>Don't have an account? <a href="#">Register</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('loginForm');
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const remember = document.getElementById('remember');
+            const toggle = document.querySelector('.pwd-toggle');
+
+            // Restore remembered username
+            try {
+                const saved = localStorage.getItem('login_username');
+                const savedRemember = localStorage.getItem('login_remember');
+                if (saved && savedRemember === 'true') {
+                    username.value = saved;
+                    remember.checked = true;
+                }
+            } catch (e) { }
+
+            // Toggle password visibility
+            toggle.addEventListener('click', function () {
+                const type = password.type === 'password' ? 'text' : 'password';
+                password.type = type;
+                this.querySelector('i').classList.toggle('bxs-low-vision');
+                this.querySelector('i').classList.toggle('bxs-show');
+            });
+
+            // Basic client-side validation and remember-me
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!username.value.trim()) {
+                    username.focus();
+                    return;
+                }
+                if (!password.value) {
+                    password.focus();
+                    return;
+                }
+                try {
+                    if (remember.checked) {
+                        localStorage.setItem('login_username', username.value);
+                        localStorage.setItem('login_remember', 'true');
+                    } else {
+                        localStorage.removeItem('login_username');
+                        localStorage.setItem('login_remember', 'false');
+                    }
+                } catch (e) { }
+
+                // Replace with real submit / AJAX
+                console.log('Form submit', { username: username.value, password: '***' });
+            });
+        });
+    </script>
+</body>
+
+</html>
